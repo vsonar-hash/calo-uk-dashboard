@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CALO-UK | Packaging Consumption Performance</title>
+  <style>
+    :root {
+      --calo-green: #00BB31; /* Pantone 2271E */
+      --bg-light: #f5f5f5;
+      --card-bg: #ffffff;
+      --text-main: #222222;
+      --text-muted: #666666;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-light);
+      color: var(--text-main);
+    }
+
+    .dashboard {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-text-main {
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--calo-green);
+    }
+
+    .logo-text-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* KPI CARDS */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+
+    .card-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .card-value-accent {
+      color: var(--calo-green);
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* TABLES */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .table-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+
+    .table-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 6px 4px;
+      text-align: left;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      border-bottom: 1px solid #e3e3e3;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0,187,49,0.08);
+      color: var(--calo-green);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 900px) {
+      .cards-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo-wrap">
+
+        <div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="logo-text-main">CALO-UK</div>
+
+            <!-- UK FLAG same height as text -->
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg" 
+              alt="UK Flag" 
+              style="height:24px; width:auto; border-radius:2px; box-shadow:0 0 2px rgba(0,0,0,0.2);"
+            />
+          </div>
+
+          <div class="logo-text-sub">Packaging performance</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="title">January 2026</div>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="cards-row">
+      <div class="card">
+        <div class="card-label">Total deliveries</div>
+        <div class="card-value">24,579</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Total revenue</div>
+        <div class="card-value">£615,370</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Packaging cost</div>
+        <div class="card-value">£30,458</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Packaging cost %</div>
+        <div class="card-value card-value-accent">4.95%</div>
+        <div class="card-sub">of total revenue</div>
+      </div>
+    </section>
+
+    <!-- TABLES -->
+    <section class="grid-2">
+      <div class="table-card">
+        <div class="table-title">Top 3 cost contribution in Jan</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Recipe ref</th>
+              <th>Supplier SKU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ice Pack</td>
+              <td><span class="pill">GMP-0000004</span></td>
+            </tr>
+            <tr>
+              <td>B2227/44/2 Kraft T</td>
+              <td>GMP-0000631</td>
+            </tr>
+            <tr>
+              <td>B187/60 Tray w/o L</td>
+              <td>GMP-0000022</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-card">
+        <div class="table-title">Top 3 consumed quantity</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Recipe ref</th>
+              <th>Supplier SKU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>G Sleeve 770</td>
+              <td>GMP-0000810</td>
+            </tr>
+            <tr>
+              <td>G Sleeve 30</td>
+              <td>GMP-0000811</td>
+            </tr>
+            <tr>
+              <td>Ice Pack</td>
+              <td><span class="pill">GMP-0000004</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
